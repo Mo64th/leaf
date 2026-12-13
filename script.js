@@ -26,7 +26,7 @@
   }
 
   function updateStatus() {
-    memoryCount.textContent = `WISSEN: ${knowledge.length}`;
+    memoryCount.textContent = `KNOWLEDGE: ${knowledge.length}`;
   }
 
   function print(text = "", type = "system") {
@@ -72,18 +72,18 @@
   }
 
   function help() {
-    print("VERFÜGBARE BEFEHLE", "heading");
-    print("hilfe                 Zeigt diese Übersicht");
-    print("lernen                Startet den Lernmodus");
-    print("wissen                Zeigt alle gespeicherten Fragen");
-    print("suche <begriff>       Durchsucht Leafs Wissen");
-    print("loeschen <nummer>     Löscht einen Wissenseintrag");
-    print("bearbeiten <nummer>   Ändert einen Wissenseintrag");
-    print("clear                 Leert die Terminal-Ausgabe");
-    print("info                  Informationen über Leaf");
-    print("exit                  Beendet den Lernmodus (Seite bleibt geöffnet)");
+    print("AVAILABLE COMMANDS", "heading");
+    print("help                  Show this command list");
+    print("learn                 Teach Leaf a question and answer");
+    print("knowledge             Show all saved entries");
+    print("search <term>         Search Leaf's knowledge");
+    print("delete <number>       Delete a knowledge entry");
+    print("edit <number>         Edit a knowledge entry's answer");
+    print("clear                 Clear the terminal output");
+    print("info                  Information about Leaf");
+    print("exit                  Leave learning mode");
     print("");
-    print("Du kannst auch einfach eine normale Nachricht schreiben.");
+    print("You can also just type a message or ask a question.");
   }
 
   function showKnowledge() {
@@ -100,9 +100,9 @@
 
   function teachStart() {
     learningQuestion = "";
-    print("LERNMODUS", "heading");
-    print("Welche Frage soll ich lernen? Schreibe sie in die Eingabezeile.");
-    status.textContent = "LERNMODUS: FRAGE";
+    print("LEARNING MODE", "heading");
+    print("What question should I learn? Type it below.");
+    status.textContent = "LEARNING MODE: QUESTION";
   }
 
   function saveLearnedAnswer(answer) {
@@ -111,7 +111,7 @@
     if (!question || !cleanAnswer) {
       print("Frage und Antwort dürfen nicht leer sein.", "error");
       learningQuestion = null;
-      status.textContent = "SYSTEM BEREIT";
+      status.textContent = "SYSTEM READY";
       return;
     }
     const existing = knowledge.find(item => normalize(item.question) === normalize(question));
@@ -124,7 +124,7 @@
     }
     saveKnowledge();
     learningQuestion = null;
-    status.textContent = "SYSTEM BEREIT";
+    status.textContent = "SYSTEM READY";
     print("Danke! Ich werde diese Antwort bei passenden Fragen verwenden.");
   }
 
@@ -150,14 +150,14 @@
     item._editingIndex = index;
     print(`Bisherige Frage: ${item.question}`, "system");
     print("Gib die neue Antwort ein. Um auch die Frage zu ändern, nutze den Lernmodus und lege einen neuen Eintrag an.");
-    status.textContent = "BEARBEITEN: ANTWORT";
+    status.textContent = "EDITING: ANSWER";
     const originalSave = saveLearnedAnswer;
     saveLearnedAnswer = function(answer) {
       item.answer = answer.trim();
       delete item._editingIndex;
       saveKnowledge();
       learningQuestion = null;
-      status.textContent = "SYSTEM BEREIT";
+      status.textContent = "SYSTEM READY";
       print("Eintrag aktualisiert.", "success");
       saveLearnedAnswer = originalSave;
     };
@@ -170,10 +170,10 @@
     print(`user@leaf:~$ ${message}`, "user");
 
     if (learningQuestion !== null) {
-      if (status.textContent === "LERNMODUS: FRAGE") {
+      if (status.textContent === "LEARNING MODE: QUESTION") {
         learningQuestion = message;
-        status.textContent = "LERNMODUS: ANTWORT";
-        print("Welche Antwort soll ich auf diese Frage geben?", "leaf");
+        status.textContent = "LEARNING MODE: ANSWER";
+        print("What answer should I give to this question?", "leaf");
       } else {
         saveLearnedAnswer(message);
       }
@@ -185,36 +185,34 @@
     const cmd = command.toLocaleLowerCase("de-DE");
 
     switch (cmd) {
-      case "hilfe":
       case "help":
         help();
         return;
-      case "lernen":
+      case "learn":
         teachStart();
         return;
-      case "wissen":
+      case "knowledge":
         showKnowledge();
         return;
-      case "suche":
+      case "search":
         if (!arg) {
-          print("Verwendung: suche <begriff>", "error");
+          print("Usage: search <term>", "error");
           return;
         }
         const matches = knowledge.filter(item =>
           normalize(item.question).includes(normalize(arg)) ||
           normalize(item.answer).includes(normalize(arg))
         );
-        if (!matches.length) print("Keine passenden Einträge gefunden.");
+        if (!matches.length) print("No matching entries found.");
         else matches.forEach((item, i) => {
           print(`${i + 1}. ${item.question}`, "success");
           print(`   ${item.answer}`);
         });
         return;
-      case "loeschen":
-      case "löschen":
+      case "delete":
         deleteEntry(arg);
         return;
-      case "bearbeiten":
+      case "edit":
         editEntry(arg);
         return;
       case "clear":
@@ -222,15 +220,15 @@
         output.replaceChildren();
         return;
       case "info":
-        print("Leaf v0.1 – lokaler, beispielbasierter Lern-Chatbot.", "heading");
-        print("Ich speichere Frage-Antwort-Beispiele in deinem Browser.");
-        print("Ich bin noch kein großes Sprachmodell und kann nicht frei wie ChatGPT denken.");
-        print("Deine Einträge werden nicht automatisch an andere Geräte übertragen.");
+        print("Leaf v0.2 – Local, example-based learning chatbot.", "heading");
+        print("I store question-and-answer examples in your browser.");
+        print("I am not yet a large language model and cannot think freely like ChatGPT.");
+        print("Your entries are not automatically shared between devices.");
         return;
       case "exit":
         learningQuestion = null;
-        status.textContent = "SYSTEM BEREIT";
-        print("Lernmodus beendet. Du kannst weiter mit mir chatten.");
+        status.textContent = "SYSTEM READY";
+        print("Learning mode ended. You can keep chatting.");
         return;
     }
 
@@ -241,7 +239,7 @@
     }
 
     print("Das weiß ich noch nicht.", "leaf");
-    print("Du kannst es mir beibringen: Tippe 'lernen'.", "system");
+    print("You can teach me using 'learn'.", "system");
   }
 
   form.addEventListener("submit", event => {
@@ -257,6 +255,6 @@
   });
 
   updateStatus();
-  print("System erfolgreich gestartet.", "success");
-  print("Ich bin Leaf. Tippe 'hilfe', um loszulegen.");
+  print("System started successfully.", "success");
+  print("I am Leaf. Type 'help' to get started.");
 })();
