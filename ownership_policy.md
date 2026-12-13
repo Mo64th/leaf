@@ -11,3 +11,9 @@ All software, algorithms, user interfaces, trademarks, logos, and proprietary ed
 
 4. Academic Integrity and User Responsibility
 While users retain ownership and usage rights over their finalized application materials, the user assumes full responsibility for ensuring that all submitted applications comply with the ethical standards, originality requirements, and artificial intelligence policies of their prospective educational institutions.
+
+Status: December 2026
+
+LEAF is part of the LEAF Series™. All rights reserved.
+
+© 2026 TwentyTwo Co. Ltd.
