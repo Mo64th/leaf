@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const API=(window.LEAF_API_URL||"http://localhost:8000").replace(/\/$/,"");
+const API=(window.LEAF_API_URL||"https://leaf-api-zh9s.onrender.com").replace(/\/$/,"");
 const $=id=>document.getElementById(id);let token=sessionStorage.getItem("leaf_access_token")||"",user=null,registerMode=false,messages=[],lastResearch=null;
 function line(text,type="system"){const el=document.createElement("div");el.className=`line ${type}`;el.textContent=text;$('output').append(el);$('output').scrollTop=$('output').scrollHeight;}
 function sources(items){if(!items?.length)return;const ul=document.createElement("ul");ul.className="source-list";items.forEach(s=>{const li=document.createElement("li"),a=document.createElement("a");a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.title||s.url;li.append(a);ul.append(li);});$('output').append(ul);}
